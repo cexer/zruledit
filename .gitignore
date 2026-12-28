@@ -1,0 +1,7 @@
+﻿/.tmp/
+/bin/
+/build/
+/.vs/
+/*.sln
+*.user
+__pycache__/

@@ -1,0 +1,31 @@
+var translations = {
+    "Filter templates":"筛选模板", "Filter files":"筛选文件",
+    "Name, description or path":"名称、说明或路径",
+    "Filter":"筛选", "No matches":"没有匹配项",
+    "Model connection":"模型连接", "Ability":"助手能力", "Line":"行", "Column":"列",
+    "Changes apply immediately":"更改立即生效", "files":"个文件", "templates":"个模板",
+    "Appearance":"外观与语言", "Insert template":"插入模板",
+    "Choose the target architecture and build checks.":"设置目标架构与构建检查项。",
+    "Combine project instructions and build requirements.":"组合项目规范和构建要求。",
+    "Theme":"主题", "Not created yet":"尚未创建", "Write once. Reuse across projects.":"规范写一次，项目间复用",
+    "Rules":"规范", "Templates":"模板", "Settings":"设置", "Global files":"全局文件",
+    "Open or create":"打开或新建", "Recent":"历史编辑", "Save":"保存", "Close":"关闭",
+    "Insert":"插入", "New template":"新建模板", "Preview":"成品预览", "Example":"示例预览",
+    "General":"通用", "Models":"模型", "Assistants":"助手", "Language":"界面语言",
+    "Automatic":"自动", "All models":"全部模型", "All abilities":"全部能力", "Name":"名称",
+    "Description":"能力说明", "Prompt":"能力描述", "Protocol":"接口协议", "Base URL":"基础地址",
+    "Model":"模型名称", "Delete":"删除", "Cancel":"取消", "Discard":"放弃", "Discard changes":"放弃更改",
+    "Saved":"已保存", "Unsaved":"未保存", "New":"新建", "Built in":"内置", "Edit copy":"编辑副本",
+    "Instances":"已用模板", "Parameters":"参数", "Select an item":"请选择一项",
+    "Summarize":"生成说明", "Describe the document in one sentence.":"用一句话说明文档的用途。",
+    "Read the current document and update its summary without changing the body.":"阅读当前文档，更新文件头说明，保留正文。",
+    "Polish":"优化文字", "Improve the selection.":"润色所选文字。",
+    "Rewrite the selection for clarity. Keep its meaning and Markdown structure.":"润色选中文字，保留原意和 Markdown 结构。",
+    "Template ID":"模板标识", "Use lowercase letters, digits and underscores":"请使用小写字母、数字和下划线",
+    "Content changed manually. Edit the source to preserve it.":"正文已手改，请在源码中编辑以保留修改。",
+    "Configuration only. Model execution is not connected yet.":"目前仅支持配置，尚未接入模型执行。",
+    "Parameters update the example only.":"试填只更新示例。", "No recent files":"暂无历史文件",
+    "Save or discard changes before leaving.":"离开前请保存或放弃更改。", "Back":"返回"
+};
+
+

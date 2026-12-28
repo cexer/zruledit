@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<zui>
+  <style for="deskheading" src="deskheading.css"/>
+  <template name="deskheading">
+    <div @{root} @{attributes} class="zre-deskheading" role="heading" variant="#{variant or 'group'}"></div>
+  </template>
+</zui>
+

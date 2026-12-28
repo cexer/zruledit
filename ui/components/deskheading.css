@@ -1,0 +1,22 @@
+﻿.zre-deskheading {
+    color:#234d82; font-weight:600; line-height:24px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.zre-deskheading:after {
+    display:inline-block; vertical-align:middle; content:""; height:1px;
+    width:100%; margin-left:9px; background:#c6d4e6;
+}
+.zre-deskheading[variant=pane] {
+    background:#e8eff8; border-bottom:1px solid #bbcde3; color:#244978;
+    padding:0 7px; line-height:24px;
+}
+.zre-deskheading[variant=pane]:after {display:none}
+.winxp .zre-deskheading {color:#174198}
+.winxp .zre-deskheading[variant=pane] {background:#d9e7fa}
+.win98 .zre-deskheading {color:navy}
+.win98 .zre-deskheading:after {background:#808080}
+.win98 .zre-deskheading[variant=pane] {
+    background:#c0c0c0; color:black; border:1px solid; border-color:white #808080 #808080 white;
+    line-height:22px
+}
+

@@ -1,0 +1,20 @@
+﻿.zre-choiceitem {position:relative; color:#192d43; background:white; border-radius:3px}
+.zre-choiceitem button {
+    border:0; background:transparent; color:inherit; font:inherit;
+    height:100%; cursor:default; vertical-align:middle; margin:0; padding:0 8px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.zre-choiceitem [name=select] {width:100%; display:block; text-align:left}
+.zre-choiceitem[removable=true] [name=select] {padding-right:27px}
+.zre-choiceitem [name=remove] {position:absolute; top:0; right:0; width:25px; padding:0; font-size:18px}
+.zre-choiceitem [name=remove]:hover {background:#ae282d; color:#fff}
+.zre-choiceitem img {width:14px; height:14px; vertical-align:middle; margin-right:9px}
+.zre-choiceitem:hover {background:#edf4fc}
+.zre-choiceitem[active=true] {color:white; background:#245db0}
+.zre-choiceitem button:focus {outline:1px dotted currentColor; outline-offset:-3px}
+.win98 .zre-choiceitem,.winxp .zre-choiceitem {border-radius:0; color:black}
+.win98 .zre-choiceitem:hover {background:#e5ebf6}
+.win98 .zre-choiceitem[active=true] {background:#000080; color:white}
+.winxp .zre-choiceitem[active=true] {background:#316ac5; color:white}
+
+

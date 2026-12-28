@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<zui>
+  <style for="filetile" src="filetile.css"/>
+  <template name="filetile">
+    <div @{root} @{attributes} class="zre-filetile" tabindex="0" role="button">
+      <img name="emblem" alt="">
+      <strong name="filename"></strong>
+      <span name="description"></span>
+      <span name="location"></span>
+    </div>
+  </template>
+  <script for="filetile">
+    ZUI.component("filetile", {
+        mount: function (dom) {
+            var tile = $(dom);
+            function activate() { ZUI.notify(dom, "activatefile", {}); }
+            tile.on("click.filetile", activate).on("keydown.filetile", function (e) {
+                if (e.which === 13 || e.which === 32) {
+                    e.preventDefault();
+                    activate();
+                } else if (e.which >= 37 && e.which <= 40) {
+                    var tiles = tile.parent().children().get(), count = 1;
+                    while (count < tiles.length && tiles[count].offsetTop === tiles[0].offsetTop) count++;
+                    var step = [-1,-count,1,count][e.which - 37];
+                    var next = tiles[tiles.indexOf(dom) + step];
+                    if (next) { e.preventDefault(); next.focus(); }
+                }
+            });
+            return {
+                set: function (name, summary, location, icon) {
+                    tile.attr("aria-label", name).attr("title", name + "\n" + summary + "\n" + location);
+                    tile.find("[name=emblem]").attr("src", icon);
+                    tile.find("[name=filename]").text(name);
+                    tile.find("[name=description]").text(summary);
+                    tile.find("[name=location]").text(location);
+                }
+            };
+        },
+        unmount: function (dom) { $(dom).off(".filetile"); }
+    });
+  </script>
+</zui>
+

@@ -1,0 +1,22 @@
+﻿.zre-deskframe {
+    min-width:0; min-height:0; border:1px solid #bac8d9;
+    background:white; color:#162639; border-radius:4px;
+}
+.winxp .zre-deskframe {border-color:#7f9db9; border-radius:0}
+.win98 .zre-deskframe {
+    border:2px solid;
+    border-color:#808080 white white #808080;
+    -webkit-box-shadow:inset 1px 1px black,inset -1px -1px #dfdfdf;
+    border-radius:0; color:black
+}
+.zre-deskframe[face=dialog] {
+    border:0; border-radius:0; -webkit-box-shadow:none; background:transparent
+}
+.zre-deskframe[face=bar] {
+    border:0; border-bottom:1px solid #c4cfdd; background:transparent; border-radius:0
+}
+.win98 .zre-deskframe[face=bar] {
+    border-top:1px solid white; border-bottom:1px solid #808080;
+    -webkit-box-shadow:0 1px white,0 -1px #808080
+}
+

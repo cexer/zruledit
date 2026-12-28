@@ -1,0 +1,191 @@
+<window icon="icons/app.png" theme="modern" title="zruledit" size="1040x660" min="850x520" buttons="min|max|close">
+  <!-- Shared type styles for controls, section titles, commands, metadata and Markdown source. -->
+  <font id="font_dialog" size="13" weight="400" family="Microsoft YaHei UI;Segoe UI;sans-serif"/>
+  <font id="font_section" size="14" weight="700" family="Microsoft YaHei UI;Segoe UI;sans-serif"/>
+  <font id="font_command" size="13" weight="600" family="Microsoft YaHei UI;Segoe UI;sans-serif"/>
+  <font id="font_detail" size="12" weight="400" family="Microsoft YaHei UI;Segoe UI;sans-serif"/>
+  <font id="font_source" size="14" weight="400" family="Microsoft YaHei UI;Segoe UI;sans-serif"/>
+
+  <!-- Editor assets, Markdown parser, shared engine and application bindings. -->
+  <style src="vendor/codemirror.css"/>
+  <script src="vendor/codemirror.js"/>
+  <script src="vendor/xml.js"/>
+  <script src="vendor/markdown.js"/>
+  <script src="lexer_compat.js"/>
+  <script src="vendor/marked.min.js"/>
+  <script src="engine.js"/>
+  <script src="locales.js"/>
+  <script src="icon_data.js"/>
+  <script src="app.js"/>
+  <vlayout spacing="4" padding="5 7 3">
+
+    <!-- One command strip. Only the left group changes when a document opens. -->
+    <hlayout id="command_strip" height="32" padding="3 0" spacing="12">
+      <!-- Browse files or create a template in place of the filter. -->
+      <hlayout id="catalog_bar" spacing="6">
+        <editbox id="filter" width="236" font="font_dialog"/>
+        <editbox id="new_id" width="236" font="font_dialog"/>
+        <pushbutton id="catalog_action" width="118" font="font_dialog"/>
+        <pushbutton id="catalog_cancel" width="76" font="font_dialog"/>
+      </hlayout>
+
+      <!-- Align Save and Discard as one pair above the middle pane. Keep the filename flexible. -->
+      <hlayout id="nav" spacing="6">
+        <pushbutton id="back" width="76" symbol="←" font="font_dialog"/>
+        <static id="current_file" variant="heading" font="font_command"/>
+        <pushbutton id="save" width="76" font="font_command"/>
+        <pushbutton id="discard" width="76" font="font_dialog"/>
+      </hlayout>
+      <static id="slogan" variant="heading" font="font_dialog"/>
+
+      <hlayout id="section_slot" flow="row" justify="end" width="310">
+        <!-- Right-aligned page switcher. Each segment pairs an icon with its localized label. -->
+        <segment id="sections" width="auto">
+          <pushbutton command="Rules" font="font_dialog">
+            <hlayout flow="row" spacing="6">
+              <imagebox name="icon_rules" alt="" width="auto"/>
+              <static name="Rules" width="auto" font="font_command"/>
+            </hlayout>
+          </pushbutton>
+          <pushbutton command="Templates" font="font_dialog">
+            <hlayout flow="row" spacing="6">
+              <imagebox name="icon_templates" alt="" width="auto"/>
+              <static name="Templates" width="auto" font="font_command"/>
+            </hlayout>
+          </pushbutton>
+          <pushbutton command="Settings" font="font_dialog">
+            <hlayout flow="row" spacing="6">
+              <imagebox name="icon_settings" alt="" width="auto"/>
+              <static name="Settings" width="auto" font="font_command"/>
+            </hlayout>
+          </pushbutton>
+        </segment>
+      </hlayout>
+    </hlayout>
+
+    <deskframe id="catalog" scroll="auto">
+      <vlayout height="auto" padding="5 8" spacing="6">
+        <deskheading id="catalog_title" height="24" font="font_section"/>
+
+        <!-- Global rule files on the Rules page, or the entire template library on the Templates page. -->
+        <tilelayout id="cards" height="auto" column-width="278" column-gap="6" row-gap="6"/>
+
+        <!-- Rules only. Recent project files appear below the global files. -->
+        <deskheading id="recent_title" height="24" font="font_section"/>
+        <tilelayout id="recent_cards" height="auto" column-width="278" column-gap="6" row-gap="6"/>
+        <static id="recent_empty" height="24" variant="path" font="font_dialog"/>
+      </vlayout>
+    </deskframe>
+
+    <!-- Editors and Settings share these resizable panes. General hides the middle pane and its divider. -->
+    <hlayout id="workspace">
+      <!-- Left pane. Show the settings categories or mount CodeMirror in the editor panel. -->
+      <deskframe id="left_pane" width="410">
+        <vlayout id="left" height="auto" padding="4" spacing="1"/>
+        <panel id="editor" hidden="true" selectable="true" font="font_source"/>
+      </deskframe>
+      <!-- Drag to resize the source editor or settings sidebar. -->
+      <hsplitter id="first" width="6" min-width="135" max-width="620" initial-width="410" grip="true"/>
+      <hlayout minimum="405">
+        <!-- Middle pane. Show template parameters and instances, or the model or ability list. -->
+        <deskframe id="middle_pane" width="216" scroll="auto">
+          <vlayout id="middle" height="auto" padding="5" spacing="3"/>
+        </deskframe>
+        <!-- Drag to change the list width while preserving room for the details pane. -->
+        <hsplitter id="second" width="6" min-width="165" max-width="460" initial-width="216" grip="true"/>
+        <!-- Right pane. Show the live rule preview, a template sample or the selected settings form. -->
+        <deskframe id="right_pane" minimum="190" scroll="auto">
+          <vlayout id="right" height="auto" padding="5" spacing="5"/>
+        </deskframe>
+      </hlayout>
+    </hlayout>
+
+    <!-- Bottom status bar. Show item counts, caret position, encoding, file path or errors. -->
+    <statusbar id="status" height="19" font="font_detail"/>
+
+    <!-- Hidden control prototypes. app.js clones these into the visible panes and binds their data and events. -->
+    <panel id="bank" hidden="true">
+      <!-- File images must be decoded before the first switch to the template library. -->
+      <imagebox name="icon_file_template" alt=""/>
+      <imagebox name="icon_file_recent" alt=""/>
+      <!-- Keep both foreground colors decoded before the user opens Settings. -->
+      <imagebox name="icon_general" alt=""/>
+      <imagebox name="icon_models" alt=""/>
+      <imagebox name="icon_assistants" alt=""/>
+      <imagebox name="icon_general_selected" alt=""/>
+      <imagebox name="icon_models_selected" alt=""/>
+      <imagebox name="icon_assistants_selected" alt=""/>
+      <!-- Editor pane captions, Markdown headings and supporting text. -->
+      <deskheading id="pane_title" font="font_command" variant="pane" height="24"/>
+      <static id="title" variant="summary" height="26" font="font_section"/>
+      <static id="heading" variant="heading" height="23" font="font_command"/>
+      <static id="note" variant="path" height="auto" font="font_dialog"/>
+      <static id="code" variant="path" height="auto" font="font_dialog"/>
+
+      <!-- Actions inside a pane use the standard button height. -->
+      <pushbutton id="action" height="26" font="font_dialog"/>
+      <pushbutton id="action_active" height="26" font="font_command"/>
+
+      <!-- Single values, multiline assistant prompts and enumerated template parameters. -->
+      <editbox id="short_value" height="26" font="font_dialog"/>
+      <editbox id="long_value" height="155" multiline="true" font="font_dialog"/>
+      <dropbox id="choice" height="24" font="font_dialog"/>
+
+      <!-- Model and ability lists place the add button beside the list title. -->
+      <hlayout id="list_heading" height="26" spacing="6">
+        <static name="label" variant="heading" font="font_section"/>
+        <pushbutton name="add" width="24" variant="compact" font="font_dialog">+</pushbutton>
+      </hlayout>
+
+      <!-- The reserved delete slot keeps names aligned when the button appears on hover or focus. -->
+      <choiceitem id="list_entry" font="font_dialog" height="26"/>
+
+      <!-- One editable item in a list parameter, with its own remove button. -->
+      <hlayout id="list_value" height="26" spacing="4">
+        <editbox name="value" font="font_dialog"/>
+        <pushbutton name="minus" width="24" variant="compact" font="font_dialog">−</pushbutton>
+      </hlayout>
+
+      <!-- General settings group for the live theme and language selectors. -->
+      <groupbox id="appearance_box" label="Appearance" axis="vertical" font="font_command"
+                height="96" padding="23 12 10" spacing="6"/>
+      <!-- Connection name, API protocol, base URL and model name. -->
+      <groupbox id="model_box" label="Model connection" axis="vertical" font="font_command"
+                height="158" padding="23 12 10" spacing="5"/>
+      <!-- Assistant name, short description and multiline prompt. -->
+      <groupbox id="ability_box" label="Ability" axis="vertical" font="font_command"
+                height="280" padding="23 12 10" spacing="5"/>
+
+      <!-- Paragraph text in the preview. -->
+      <static id="body" variant="description" height="auto" font="font_dialog"/>
+
+      <!-- Settings form rows align text fields and protocol choices on the same label column. -->
+      <hlayout id="text_field" height="26" spacing="10">
+        <static name="label" width="92" variant="heading" font="font_dialog"/>
+        <editbox name="input" font="font_dialog"/>
+      </hlayout>
+      <hlayout id="protocol_field" height="26" spacing="10">
+        <static name="label" width="92" variant="heading" font="font_dialog"/>
+        <dropbox name="input" font="font_dialog"/>
+      </hlayout>
+
+      <!-- The empty label pushes the settings Save button to the right edge. -->
+      <hlayout id="save_row" height="26">
+        <static font="font_dialog"/>
+        <pushbutton name="save" width="98" font="font_dialog"/>
+      </hlayout>
+
+      <!-- One clickable tile. The heading identifies the file, followed by a summary and path or version. -->
+      <filetile id="file_card" font="font_dialog"/>
+
+      <!-- Label and drop-down pair for each option in General. -->
+      <hlayout id="setting_row" height="26" spacing="12">
+        <static name="label" width="118" font="font_dialog"/>
+        <dropbox name="value" width="204" font="font_dialog"/>
+      </hlayout>
+
+      <!-- Settings categories share the list selection and keyboard behavior. -->
+      <choiceitem id="category" height="29" font="font_dialog"/>
+    </panel>
+  </vlayout>
+</window>

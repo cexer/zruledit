@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<zui>
+  <style for="deskframe" src="deskframe.css"/>
+  <template name="deskframe">
+    <div @{root} @{attributes} class="zre-deskframe" face="#{face or 'paper'}">
+      {{ children() }}
+    </div>
+  </template>
+</zui>
+

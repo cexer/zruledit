@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<zui>
+  <style for="choiceitem" src="choiceitem.css"/>
+  <template name="choiceitem">
+    <div @{root} @{attributes} class="zre-choiceitem">
+      <button type="button" name="select"><img alt="" hidden="hidden"><span name="label"></span></button>
+      <button type="button" name="remove" hidden>×</button>
+    </div>
+  </template>
+  <script for="choiceitem">
+    ZUI.component("choiceitem", {
+        mount: function (dom) {
+            var row = $(dom), main = row.find("[name=select]"), del = row.find("[name=remove]");
+            var hover = false, removable = false, self = this;
+            function reveal() {
+                del.prop("hidden", !removable || !(hover || dom.contains(document.activeElement)));
+            }
+            row.on("mouseenter.choice",function () { hover = true; reveal(); });
+            row.on("mouseleave.choice",function () { hover = false; reveal(); });
+            row.on("focusin.choice",reveal).on("focusout.choice",function () {
+                clearTimeout(self.timer);
+                self.timer = setTimeout(reveal,0);
+            });
+            main.on("click.choice",function () { ZUI.notify(dom,"pick",{}); });
+            del.on("click.choice",function () { ZUI.notify(dom,"requestremove",{}); });
+            return {
+                set: function (title,selected,icon,removeTitle) {
+                    removable = !!removeTitle;
+                    row.attr("removable",String(removable)).attr("active",String(!!selected));
+                    main.attr("aria-pressed",String(!!selected)).attr("title",title);
+                    main.find("span").text(title);
+                    main.find("img").prop("hidden",!icon);
+                    if (icon) main.find("img").attr("src",icon);
+                    if (removable) del.attr("title",removeTitle).attr("aria-label",removeTitle + " " + title);
+                    reveal();
+                }
+            };
+        },
+        unmount: function (dom) {
+            clearTimeout(this.timer);
+            $(dom).off(".choice").find("button").off(".choice");
+        }
+    });
+  </script>
+</zui>
+
+
