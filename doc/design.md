@@ -16,6 +16,12 @@ Default to the ZionJS modern theme. Offer modern, win98 and winxp in a live them
 
 All dynamic panes have resizable dividers. Remember widths by view, with minimum sizes and reset. Model and ability rows reserve an equal trailing slot. Reveal the delete control only on hover or keyboard focus and confirm the named item before removing it. Do not select a different item on delete. Preserve settings drafts while navigating.
 
+### Template library
+
+Each card displays the template name, a short description, and its ID and version. Open **Release** to [try the parameters in the editor](../readme.md#try-a-template). The library below includes sample templates.
+
+![The Templates page in English with six sample templates and a filter field](screenshots/templates.png)
+
 ## Markdown contract
 
 Use named HTML comments outside fenced code. All three opening forms end with a matching name. Keep parameter definitions and actual values inside their Markdown files. A separate input file is optional for automation.
@@ -43,6 +49,12 @@ Target: x64
 Keep a stable template ID, version, sibling alias and separate occurrence identity. Definitions support text, booleans, enumerations and lists. Reject unknown keys, mismatched ends, duplicate identities, circular references and overlapping bindings. Values are data. Never evaluate them as code. Metadata is visible to tools reading the original file.
 
 Resolve child bindings against the parent. Offer local overrides and preserve excluded children across regeneration. Lock published versions by default. Upgrade after previewing changes. When manual edits exist, compare the old expansion, current text and new expansion. Preserve independent changes and stop on conflict. If an earlier definition is missing, retain the original text and offer relinking or detaching.
+
+### Assistant settings
+
+Select an ability to edit its name, description and prompt. The example below shows the **Summarize** configuration. Model execution is still planned.
+
+![The Assistants settings page showing the Summarize prompt and Save button](screenshots/assistants.png)
 
 ## Assistant execution
 

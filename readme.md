@@ -2,6 +2,10 @@
 
 A Windows x64 Markdown rule editor for local agent instructions. The initial build runs on ZionJS and shares its ES5 template engine with a headless command line. See [design](doc/design.md) for the target behavior.
 
+![A release checklist in the Modern theme with Markdown source, template shortcuts and a live preview of the table and checklist](doc/screenshots/editor.png)
+
+Edit a rule on the left, insert a template in the middle and check the result on the right. The screenshots use an English interface and sample files.
+
 ## Build and check
 
 Use VS2022 with Desktop development with C++, the Windows SDK, zmake on PATH, and a built ZionJS checkout at ../../libraries/zionjs. Use the SDK revision with components/font.zut and matching compiler and root templates. Keep the matching SDK headers, import libraries, runtime and DLLs together. Python 3 is used by the verification scripts.
@@ -47,6 +51,18 @@ The current build includes a Markdown source editor, virtualized Markdown previe
 The Rules and Templates views use one keyboard-accessible tile per file. Type Ctrl+F to filter by name, summary or path. Escape resets the filter. Press Enter to open the first match. Focus a tile to move with the arrow keys and press Enter or Space to open it. In Settings, the highlighted row identifies the current selection. The trailing delete control appears on hover or focus and requests confirmation.
 
 The local filetile, choiceitem, deskframe, deskheading and mdpreview components live in ui/components. Their styles are private to each component and support the three themes. The application does not patch the shared SDK.
+
+### Find a rule file
+
+The Win98 theme shows global instructions above recent project files. Use the path below each name to distinguish files with the same name.
+
+![The Rules page in the Win98 theme showing global files for Codex, Claude Code and OpenCode and six recent files](doc/screenshots/files.png)
+
+### Try a template
+
+In this WinXP example, the template defaults to **Beta**. Selecting **Stable** and adding **Publish release notes** changes the example while leaving the source defaults intact.
+
+![The Release template with an editable channel, three checks and the rendered example](doc/screenshots/parameters.png)
 
 ## Preview rendering
 
