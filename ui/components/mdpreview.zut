@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zui>
+  <style for="mdpreview" src="mdpreview.css"/>
+  <script for="mdpreview" src="mdpreview.js"/>
+  <template name="mdpreview">
+    <div @{root} @{attributes} class="zre-mdpreview" role="document">
+      <div class="md-items"></div>
+    </div>
+  </template>
+</zui>

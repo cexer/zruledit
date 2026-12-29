@@ -40,15 +40,20 @@ The GUI reads summaries of known rule files locally. Theme and language dropdown
 
 ## Scope
 
-The current build includes a Markdown source editor, basic block preview, global shortcuts, recent files, template examples, parameter forms, nested expansion and settings. The preview renders safe text blocks rather than raw HTML. Rich inline formatting, the complete command catalog, comprehensive template lifecycle management, settings draft retention, model connections and MCP execution remain open. Use the embedded help for the implemented subset.
+The current build includes a Markdown source editor, virtualized Markdown preview, global shortcuts, recent files, template examples, parameter forms, nested expansion and settings. Raw HTML, link navigation and image loading are disabled. The complete command catalog, comprehensive template lifecycle management, settings draft retention, model connections and MCP execution remain open. Use the embedded help for the implemented subset.
 
 ## Desktop navigation
 
 The Rules and Templates views use one keyboard-accessible tile per file. Type Ctrl+F to filter by name, summary or path. Escape resets the filter. Press Enter to open the first match. Focus a tile to move with the arrow keys and press Enter or Space to open it. In Settings, the highlighted row identifies the current selection. The trailing delete control appears on hover or focus and requests confirmation.
 
-The local filetile, choiceitem, deskframe and deskheading components live in ui/components. Their styles are private to each component and support the three themes. The application does not patch the shared SDK.
+The local filetile, choiceitem, deskframe, deskheading and mdpreview components live in ui/components. Their styles are private to each component and support the three themes. The application does not patch the shared SDK.
+
+## Preview rendering
+
+[markdown-it](https://github.com/markdown-it/markdown-it) parses the document and renders complete Markdown blocks. [Virtual Scroller](https://github.com/catamphetamine/virtual-scroller) mounts a moving window of variable-height blocks in the DOM. Headings, bold, italics, strikethrough, code fences, quotes, nested lists and tables use the library renderer. The application does not implement Markdown syntax or a scroll-range algorithm.
+
+Opening or changing the source still requires a full parse. Moving the caret alone does not. Each top-level table or list is a single item, so an unusually large individual block may still be expensive to display. No document is sent to a rendering service.
 
 ## Dependencies
 
-The repository contains CodeMirror 5.65.21 and marked 4.3.0 with their license notices under ui/vendor. The lexer compatibility file supports the embedded WebKit. The vendor refresh script makes CodeMirror inherit the source panel font. This keeps Chinese glyphs visible even on WebKit builds with limited monospace fallback. Run tools/vendor.py only to refresh these pinned runtime assets. Check SDK redistribution requirements before packaging.
-
+Runtime assets are in ui/vendor with the license notices for CodeMirror 5.65.21, markdown-it 14.4.1, virtual-scroller 1.16.5 and es6-shim 0.35.8. Run tools/vendor.py with Python and Node.js to refresh pinned files. Babel standalone 7.28.5 is used only during refresh to target legacy WebKit. CodeMirror inherits the source panel font for CJK fallback. Check SDK redistribution requirements before packaging.

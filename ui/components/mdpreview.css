@@ -1,0 +1,31 @@
+﻿.zre-mdpreview {
+    background:#fff; color:#192b40; overflow-y:auto; overflow-x:hidden;
+    line-height:1.55; -webkit-user-select:text; cursor:text;
+}
+.zre-mdpreview .md-block {padding:3px 6px; word-wrap:break-word; overflow-x:auto}
+.zre-mdpreview .md-block > :first-child {margin-top:0}
+.zre-mdpreview .md-block > :last-child {margin-bottom:0}
+.zre-mdpreview h1,.zre-mdpreview h2,.zre-mdpreview h3,
+.zre-mdpreview h4,.zre-mdpreview h5,.zre-mdpreview h6 {
+    margin:6px 0 2px; color:#1c477e; font-size:1.08em; font-weight:700
+}
+.zre-mdpreview h1 {font-size:1.22em; color:#142d4e}
+.zre-mdpreview strong {font-weight:700}
+.zre-mdpreview p {margin:4px 0}
+.zre-mdpreview ul,.zre-mdpreview ol {margin:2px 0; padding-left:22px}
+.zre-mdpreview blockquote {margin:0; border-left:3px solid #9ab0ca; padding:3px 8px; color:#485b75}
+.zre-mdpreview code,.zre-mdpreview pre {
+    font:inherit; background:#eef2f7; color:#853242; white-space:pre-wrap; padding:1px 3px
+}
+.zre-mdpreview pre {padding:5px 7px}
+.zre-mdpreview pre code {padding:0; color:#293d58}
+.zre-mdpreview table {width:100%; border-collapse:collapse; border-spacing:0}
+.zre-mdpreview th,.zre-mdpreview td {
+    font:inherit; padding:5px 7px; vertical-align:top; white-space:normal;
+    word-wrap:break-word; border:1px solid #b6c4d4; text-align:left;
+}
+.zre-mdpreview th {font-weight:bold; background:#e1ebf7; color:#173658}
+.win98 .zre-mdpreview {color:black}
+.win98 .zre-mdpreview th {background:#d4d0c8;color:black}
+.win98 .zre-mdpreview td,.win98 .zre-mdpreview th {border-color:#888}
+.winxp .zre-mdpreview th {background:#e2ecfc}

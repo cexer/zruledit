@@ -93,7 +93,9 @@ ZionJS.ready(function () {
     function page(name,editing) {
         if (dirty()) { $("#sections").segment.select(section); status.text(t("Save or discard changes before leaving.")); return false; }
         cm = null;
-        current = null;
+        current = previewView = parsedSource = null;
+        parsedBlocks = [];
+        right.attr("height",editing ? "fill" : "auto");
         syncState();
         section = name;
         catalogItems.forEach(function (item) {
@@ -303,29 +305,36 @@ ZionJS.ready(function () {
                 key + '\n<!-- template:end ' + key + ' -->\n');
         }));
     }
-    function preview(text) {
-        clear(right);
-        label(right,t(current.isTemplate ? "Example" : "Preview"),"pane_title");
-
-        // Emit only text nodes and known tags. Never hand source HTML to the WebView.
-        var ranges = [];
-        r.parse(text).forEach(function (b) {
+    var previewView = null, parsedSource = null, parsedBlocks = [];
+    function blocksFor(text) {
+        if (parsedSource !== text) {
+            parsedBlocks = r.parse(text);
+            parsedSource = text;
+        }
+        return parsedBlocks;
+    }
+    function preview(text, blocks) {
+        if (!previewView) {
+            label(right,t(current.isTemplate ? "Example" : "Preview"),"pane_title");
+            previewView = control(right,"preview_view").mdpreview;
+            // The scroller needs the final pane height before its first measurement.
+            ZUI.layout();
+        }
+        // Remove boundary comments in one pass without copying the entire
+        // document once per marker. Never modify the editor's source buffer.
+        var ranges = [], chunks = [], offset = 0;
+        (blocks || r.parse(text)).forEach(function (b) {
             ranges.push([b.start,b.body],[b.close,b.end]);
         });
-        ranges.sort(function (a,b) { return b[0]-a[0]; }).forEach(function (range) {
-            text = text.slice(0,range[0]) + text.slice(range[1]);
-        });
-        marked.lexer(text).forEach(function (token) {
-            if (token.type === "space" || token.type === "html" && /^<!--/.test(token.raw)) return;
-            if (token.type === "list") {
-                token.items.forEach(function (item,i) {
-                    label(right,(token.ordered ? (i+1) + ". " : "• ") + item.text,"note");
-                });
-            } else {
-                label(right,token.text || token.raw,token.type === "heading" ? (token.depth === 1 ? "title" : "heading") :
-                    token.type === "code" ? "code" : "body");
-            }
-        });
+        if (ranges.length) {
+            ranges.sort(function (a,b) { return a[0]-b[0]; }).forEach(function (range) {
+                chunks.push(text.slice(offset,range[0]));
+                offset = range[1];
+            });
+            chunks.push(text.slice(offset));
+            text = chunks.join("");
+        }
+        previewView.set(text);
     }
     function replace(start,end,value) {
         var text = cm.getValue();
@@ -364,9 +373,9 @@ ZionJS.ready(function () {
     }
     function refresh(force) {
         if (busy || !cm) return;
-        var text = cm.getValue(), cursor = cm.indexFromPos(cm.getCursor());
+        var text = force ? cm.getValue() : parsedSource, cursor = cm.indexFromPos(cm.getCursor());
         status.text(locationText());
-        var list = r.parse(text), block = null;
+        var block = null;
         if (current.isTemplate) {
             if (!force) return;
             var d = r.definition(text);
@@ -382,7 +391,8 @@ ZionJS.ready(function () {
             show(false);
             return;
         }
-        preview(text);
+        var list = blocksFor(text);
+        if (force) preview(text,list);
         list.forEach(function (b) {
             if (b.kind === "apply" && cursor >= b.start && cursor <= b.end) block = b;
         });
@@ -427,7 +437,7 @@ ZionJS.ready(function () {
             replace(block.start,block.end,next);
             block.end = block.start + next.length;
             text = cm.getValue();
-            preview(text);
+            preview(text,blocksFor(text));
             status.text(locationText());
             if (rebuild) refresh(true);
         });
@@ -476,8 +486,22 @@ ZionJS.ready(function () {
             button(mid,t("Cancel"),function () { refresh(true); });
             button(mid,t("Discard changes"),function () { cm.setValue(saved); refresh(true); });
         }));
-        cm.on("change",protect(function () { syncState(); if (!busy) { sample = null; refresh(true); } }));
-        cm.on("cursorActivity",protect(function () { refresh(false); }));
+        cm.on("change",protect(function (editor) {
+            if (editor !== cm) return;
+            parsedSource = null;
+            syncState();
+            if (!busy) { sample = null; refresh(true); }
+        }));
+        cm.on("cursorActivity",function (editor) {
+            if (busy || editor !== cm) return;
+            status.text(locationText());
+            if (current.isTemplate || !parsedSource || !parsedBlocks.length) return;
+            // A selection change does not invalidate the Markdown preview.
+            var previous = active;
+            try { refresh(false); }
+            catch (e) { status.text(String(e.message || e)); }
+            if (previous !== active) ZUI.layout();
+        });
         resizeEditor();
         syncState();
         refresh(true);

@@ -1,4 +1,4 @@
-﻿"""Exercise the release binary without showing a window or touching user files."""
+"""Exercise the release binary without showing a window or touching user files."""
 import json
 import os
 from pathlib import Path
@@ -33,7 +33,7 @@ def run(*args, code=0):
 
 ui = root / "ui"
 allowed = {"window", "style", "script", "vlayout", "hlayout", "panel", "hsplitter", "static",
-           "editbox", "pushbutton", "dropbox", "tilelayout", "vsplitter", "listbox", "groupbox", "segment", "imagebox", "statusbar", "font", "choiceitem", "filetile", "deskheading", "deskframe"}
+           "editbox", "pushbutton", "dropbox", "tilelayout", "vsplitter", "listbox", "groupbox", "segment", "imagebox", "statusbar", "font", "choiceitem", "filetile", "deskheading", "deskframe", "mdpreview"}
 window = xml.parse(ui / "app.xml")
 fonts = {item.get("id") for item in window.findall("font")}
 assert len(fonts) == 5
@@ -44,7 +44,7 @@ for control in window.iter():
     if control.tag == "style":
         assert control.get("src") == "vendor/codemirror.css"
 for folder in (ui, root / "bin/ui"):
-    components = {"choiceitem", "filetile", "deskheading", "deskframe"}
+    components = {"choiceitem", "filetile", "deskheading", "deskframe", "mdpreview"}
     assert {f.stem for f in (folder / "components").glob("*.zut")} == components
     assert {f.relative_to(folder).as_posix() for f in folder.rglob("*.css")} == {
         "vendor/codemirror.css", *("components/" + c + ".css" for c in components)
@@ -74,7 +74,7 @@ print("UTF-8 file and pipe redirection passed")
 run("--smoke")
 for file in (work / ".codex/AGENTS.md", work / ".zruledit/templates/build.md"):
     assert "\u4e2d\u6587\u7f16\u8f91\u9a8c\u8bc1" in file.read_text(encoding="utf-8-sig")
-print("Hidden editor, settings and Chinese file round trips passed")
+print("Hidden editor, rich Markdown, virtual scrolling and Chinese file round trips passed")
 path = work / "rules.md"
 path.write_bytes(b"\xef\xbb\xbf# Team\r\n")
 params = work / "values.json"

@@ -11,8 +11,9 @@
   <script src="vendor/codemirror.js"/>
   <script src="vendor/xml.js"/>
   <script src="vendor/markdown.js"/>
-  <script src="lexer_compat.js"/>
-  <script src="vendor/marked.min.js"/>
+  <script src="vendor/es6_shim.min.js"/>
+  <script src="vendor/markdown_it.min.js"/>
+  <script src="vendor/virtual_scroller.min.js"/>
   <script src="engine.js"/>
   <script src="locales.js"/>
   <script src="icon_data.js"/>
@@ -116,6 +117,8 @@
       <imagebox name="icon_models_selected" alt=""/>
       <imagebox name="icon_assistants_selected" alt=""/>
       <!-- Editor pane captions, Markdown headings and supporting text. -->
+      <!-- Read-only, virtualized output shared by rule and template editing. -->
+      <mdpreview id="preview_view" font="font_dialog"/>
       <deskheading id="pane_title" font="font_command" variant="pane" height="24"/>
       <static id="title" variant="summary" height="26" font="font_section"/>
       <static id="heading" variant="heading" height="23" font="font_command"/>

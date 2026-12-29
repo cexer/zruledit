@@ -61,7 +61,7 @@
         $("#discard").click();
         $("#middle button").first().click();
         assert(!$("#save")[0].disabled,"cancel discard");
-        assert($("#right").text().indexOf("• Test") >= 0 && $("#right").text().indexOf("template:") < 0,"render");
+        assert($("#right li").last().text().trim() === "Test" && $("#right").text().indexOf("template:") < 0,"render");
         $("#middle select").val("x86").trigger("change");
         assert($("#right").text().indexOf("x86") >= 0,"parameter change");
         nav(3);
@@ -125,7 +125,7 @@
         assert($("#cards [name=emblem]")[0].naturalWidth === 36,"template icon");
         assert($("#cards [name=filename]").first().width() > $("#cards").children().first().width() - 80,"card fit");
         $("#cards").children().first().trigger($.Event("keydown",{which:13}));
-        assert($("#right").text().indexOf("• Test") >= 0,"template sample");
+        assert($("#right li").last().text().trim() === "Test","template sample");
         checkButtons();
         var phrase = "\u4e2d\u6587\u7f16\u8f91\u9a8c\u8bc1";
         var editor = $("#editor .CodeMirror")[0].CodeMirror;
@@ -146,6 +146,72 @@
         nav(0);
         $("#cards").children().first().click();
         assert($("#editor").text().indexOf(phrase) >= 0 && $("#right").text().indexOf(phrase) >= 0,"document round trip");
+        // Exercise both external libraries through their real WKE integration.
+        editor = $("#editor .CodeMirror")[0].CodeMirror;
+        var pane = $("#right .zre-mdpreview"), host = pane[0];
+        var scroll = function (pixel) {
+            host.scrollTop = pixel;
+            var event = document.createEvent("Event");
+            event.initEvent("scroll",false,false);
+            host.dispatchEvent(event);
+        };
+        var bounded = function (label) {
+            var count = pane.find(".md-block").length;
+            assert(count && count < 100 && count < pane.mdpreview.count(),label);
+        };
+        var sample = "**Bold** and *emphasis* and ~~old~~\n\n" +
+            "| **Left** | Right |\n|:---|---:|\n| **" + phrase + "** | A\\|B |\n| 2 | 3 |\n\n" +
+            "- **List**\n  - Nested\n\n> **Quoted**\n\n~~~js\n**literal**\n~~~";
+        editor.setValue(sample);
+        assert(pane.find("th").length === 2 && pane.find("td").length === 4,"table shape");
+        assert(pane.find("td strong").text() === phrase && pane.find("td").eq(1).text() === "A|B","table markup");
+        assert(getComputedStyle(pane.find("td")[1]).textAlign === "right","column alignment");
+        assert(pane.find("p strong").first().text() === "Bold" && pane.find("em").text() === "emphasis","inline format");
+        assert(pane.find("li strong").text() === "List" && pane.find("li li").length === 1,"nested list");
+        assert(pane.find("blockquote strong").text() === "Quoted","quote");
+        assert(pane.find("s").text() === "old" && pane.find("pre code").text().trim() === "**literal**","strikethrough and code");
+        editor.setValue("plain");
+        assert(!pane.find("strong,table").length,"format removed");
+        editor.setValue("**plain**");
+        assert(pane.find("strong").text() === "plain","format-only change");
+        editor.setValue("<img src=x onerror='throw 1'>\n\n[go](javascript:alert) ![x](https://example.invalid)");
+        assert(!pane.find("a,img,script").length,"inert destinations and HTML");
+        editor.setValue("");
+        assert(!pane.find(".md-block").length,"empty preview");
+        var chunks = [], i;
+        for (i=0;i<180;i++) chunks.push("# Chapter " + i + "\n\n**" + phrase + "** " + i + "\n\n- First\n- Second\n\n");
+        chunks.splice(75,0,"~~~md\n# Not a heading\n~~~\n\n");
+        editor.setValue(chunks.join(""));
+        assert(pane.mdpreview.count() === 541,"full document parsed once");
+        bounded("first screen");
+        assert(pane.find("h1").first().text() === "Chapter 0","first block");
+        var first = pane.find(".md-block")[0];
+        editor.setCursor({line:30,ch:0});
+        assert(first === pane.find(".md-block")[0],"cursor does not replace preview");
+        scroll(host.scrollHeight / 2);
+        bounded("middle");
+        assert(+pane.find(".md-block").first().attr("data-index") > 0,"middle reached");
+        var mid = host.scrollTop;
+        editor.setCursor({line:32,ch:0});
+        assert(host.scrollTop === mid,"cursor retains preview scroll");
+        editor.replaceRange("updated ",{line:2,ch:0});
+        assert(host.scrollTop > 0,"edit preserves scroll");
+        scroll(host.scrollHeight);
+        bounded("last screen");
+        assert(pane.find(".md-block").last().attr("data-index") === "540","tail reached");
+        scroll(0);
+        assert(pane.find("h1").first().text() === "Chapter 0","return to start");
+        assert(pane.text().indexOf("updated") >= 0,"changed block rendered");
+        $hsplitter("#second").value(260);
+        editor.setValue("# Short");
+        assert(pane.find("h1").text() === "Short","replace long document");
+        $("#discard").click();
+        $("#middle button").last().click();
+        nav(2);
+        assert(!$("#right .zre-mdpreview").length,"preview released");
+        nav(0);
+        $("#cards").children().first().click();
+        assert($("#right .zre-mdpreview").length === 1 && $("#right").text().indexOf(phrase)>=0,"fresh preview");
         return "PASS";
     } catch (e) {
         return e.message + " | " + $("#status").text() + " | " + document.body.innerText.slice(0,480);
