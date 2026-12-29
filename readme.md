@@ -1,10 +1,10 @@
 # zruledit
 
-A Windows x64 Markdown rule editor for local agent instructions. The initial build runs on ZionJS and shares its ES5 template engine with a headless command line. See [design](doc/design.md) for the target behavior.
+Built with [ZionJS](https://github.com/cexer/zionjs), zruledit is a Windows x64 editor for writing, previewing, and reusing Markdown instructions for AI coding agents.
 
 ![A release checklist in the Modern theme with Markdown source, template shortcuts and a live preview of the table and checklist](doc/screenshots/editor.png)
 
-Edit a rule on the left, insert a template in the middle and check the result on the right. The screenshots use an English interface and sample files.
+Edit a rule on the left, insert a template in the middle and check the result on the right. The screenshots use an English interface and sample files. See the [design guide](doc/design.md) for the planned features.
 
 ## Build and check
 
